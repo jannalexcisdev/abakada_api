@@ -1,6 +1,7 @@
 import { DataSource, DataSourceOptions } from 'typeorm';
 import { UserModel } from '../models/user.model';
 import { DATABASE_CONFIG } from '../app.constants';
+import { LoanEncodingModel } from '../models/loan.encoding';
 
 export const dataSourceOptions: DataSourceOptions = {
   type: 'postgres',
@@ -12,6 +13,7 @@ export const dataSourceOptions: DataSourceOptions = {
 
   entities: [
     UserModel,
+    LoanEncodingModel,
   ],
 };
 
