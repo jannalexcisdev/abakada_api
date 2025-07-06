@@ -1,5 +1,5 @@
 import { IsEmail, IsEnum, IsNotEmpty, IsOptional, IsString } from "class-validator";
-import { USER_TYPE } from "../../app.constants";
+import { USER_TYPE } from "../../../app.constants";
 
 export class UserDTO {
   @IsString()

@@ -1,10 +1,11 @@
-import { BadRequestException, Injectable, InternalServerErrorException, NotFoundException, UnauthorizedException } from '@nestjs/common';
+import { Injectable, NotFoundException, UnauthorizedException } from '@nestjs/common';
 import { Repository } from 'typeorm';
-import { UserModel } from '../models/user.model';
+import { UserModel } from '../../models/user.model';
 import { InjectRepository } from '@nestjs/typeorm';
 import { UserDTO } from './dto/user_register.dto';
 import { UserUpdateDTO } from './dto/user_update.dto';
-import { USER_TYPE } from '../app.constants';
+import { USER_TYPE } from '../../app.constants';
+import { comparePassword, hashPassword } from '../utils/bcrypt';
 
 @Injectable()
 export class UserService {
@@ -14,15 +15,18 @@ export class UserService {
   ) { }
 
   async register(userDTO: UserDTO): Promise<UserModel> {
-    const user = this.userRepository.create({ ...userDTO, user_type: USER_TYPE.ADMIN });
+    const password = hashPassword(userDTO.password)
+    const user = this.userRepository.create({ ...userDTO, user_type: USER_TYPE.ADMIN, password });
     return await this.userRepository.save(user)
   }
 
   async login(username: string, password: string) {
-    const user = await this.userRepository.findOne({ where: { username, password } })
+    const user = await this.userRepository.findOne({ where: { username } })
     if (!user)
-      throw new UnauthorizedException("Invalid Credentials")
-    return user
+      throw new UnauthorizedException("Invalid Username")
+    const validPassword = await comparePassword(password, user.password!)
+    if (!validPassword)
+      throw new UnauthorizedException("Invalid Password")
   }
 
   async getUsers() {
