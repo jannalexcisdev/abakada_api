@@ -14,7 +14,7 @@ export class LoanEncodingDTO {
   @IsNotEmpty()
   noc: string;
 
-  @IsEmail()
+  @IsString()
   @IsNotEmpty()
   nog: string;
 
