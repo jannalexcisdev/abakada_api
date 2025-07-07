@@ -42,15 +42,15 @@ export class LoanEncodingModel {
   @Column({ type: 'date', nullable: false })
   fdd: Date;
 
-  @Column({ type: 'int', nullable: false })
+  @Column({ type: 'float', nullable: false })
   compint: number;
 
   @Column({ type: 'int', nullable: false })
   terms: number;
 
-  @Column({ type: 'int', nullable: false })
+  @Column({ type: 'float', nullable: false })
   amount_to_be_received: number;
 
-  @Column({ type: 'int', nullable: false })
+  @Column({ type: 'float', nullable: false })
   appdd: number;
 }
